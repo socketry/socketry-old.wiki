@@ -31,7 +31,7 @@ datagram = udp_socket.recvfrom(512)
 
 This will return a `Socketry::UDP::Datagram` instance containing the received message.
 
-```
+```ruby
 >> datagram
  => #<Socketry::UDP::Datagram:0x007fd65e0007d0 @message="\x00\x01\x81\x80\x00\x01\x00\x02\x00\x00\x00\x00\x06github\x03com\x00\x00\x01\x00\x01\xC0\f\x00\x01\x00\x01\x00\x00\x00\xB1\x00\x04\xC0\x1E\xFDp\xC0\f\x00\x01\x00\x01\x00\x00\x00\xB1\x00\x04\xC0\x1E\xFDq", @sockaddr=["AF_INET", 53, "8.8.8.8", "8.8.8.8"]>
 ```
@@ -52,4 +52,20 @@ The `#addrinfo` method returns the source of the received message:
 
 ## UDP Servers
 
-Coming soon!
+### `bind`
+
+To create a UDP server, call the `Socketry::UDP::Socket.bind` method with the address and port to bind to:
+
+```ruby
+udp_server = Socketry::UDP::Socket.bind("localhost", 12345)
+```
+
+You can now call `#recvfrom` (documented above) to receive `Socketry::UDP::Datagram` messages from clients.
+
+### `send`
+
+To send responses to clients, use the `Socketry::UDP::Datagram#addr` and `#port` methods to obtain the destination:
+
+```ruby
+udp_server.send("Response!", host: datagram.addr, port: datagram.port)
+```
