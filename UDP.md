@@ -13,7 +13,7 @@ udp_socket = Socketry::UDP::Socket.connect("8.8.8.8", 53)
 To send a datagram to a remote server, call `#send` on the `Socketry::UDP::Socket` instance with a message:
 
 ```ruby
-# Make a DNS query with the Ruby standard library's Resolve module
+# Make a DNS query with the Ruby standard library's Resolv module
 query = Resolv::DNS::Message.new
 query.add_question "github.com", Resolv::DNS::Resource::IN::A
 
