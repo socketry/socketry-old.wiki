@@ -60,7 +60,13 @@ To create a UDP server, call the `Socketry::UDP::Socket.bind` method with the ad
 udp_server = Socketry::UDP::Socket.bind("localhost", 12345)
 ```
 
-You can now call `#recvfrom` (documented above) to receive `Socketry::UDP::Datagram` messages from clients.
+### `recvfrom`
+
+You can now call `#recvfrom` (documented above) to receive `Socketry::UDP::Datagram` messages from clients:
+
+```ruby
+datagram = udp_server.recvfrom(512)
+```
 
 ### `send`
 
