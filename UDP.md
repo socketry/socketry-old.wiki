@@ -62,7 +62,7 @@ udp_server = Socketry::UDP::Socket.bind("localhost", 12345)
 
 ### `recvfrom`
 
-You can now call `#recvfrom` (documented above) to receive `Socketry::UDP::Datagram` messages from clients:
+You can now call `#recvfrom` to receive `Socketry::UDP::Datagram` messages from clients:
 
 ```ruby
 datagram = udp_server.recvfrom(512)
