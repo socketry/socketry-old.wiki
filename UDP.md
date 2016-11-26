@@ -32,8 +32,10 @@ datagram = udp_socket.recvfrom(512)
 This will return a `Socketry::UDP::Datagram` instance containing the received message. Calling `#message` on the datagram object returns the underlying message:
 
 ```
+>> datagram
+ => #<Socketry::UDP::Datagram:0x007fd65e0007d0 @message="\x00\x01\x81\x80\x00\x01\x00\x02\x00\x00\x00\x00\x06github\x03com\x00\x00\x01\x00\x01\xC0\f\x00\x01\x00\x01\x00\x00\x00\xB1\x00\x04\xC0\x1E\xFDp\xC0\f\x00\x01\x00\x01\x00\x00\x00\xB1\x00\x04\xC0\x1E\xFDq", @sockaddr=["AF_INET", 53, "8.8.8.8", "8.8.8.8"]>
 >> Resolv::DNS::Message.decode(datagram.message)
-=> #<Resolv::DNS::Message:0x007fd65d082ab0 @id=1, @qr=1, @opcode=0, @aa=0, @tc=0, @rd=1, @ra=1, @rcode=0, @question=[[#<Resolv::DNS::Name: github.com.>, Resolv::DNS::Resource::IN::A]], @answer=[[#<Resolv::DNS::Name: github.com.>, 177, #<Resolv::DNS::Resource::IN::A:0x007fd65d0818e0 @address=#<Resolv::IPv4 192.30.253.112>, @ttl=177>], [#<Resolv::DNS::Name: github.com.>, 177, #<Resolv::DNS::Resource::IN::A:0x007fd65d080d50 @address=#<Resolv::IPv4 192.30.253.113>, @ttl=177>]], @authority=[], @additional=[]>
+ => #<Resolv::DNS::Message:0x007fd65d082ab0 @id=1, @qr=1, @opcode=0, @aa=0, @tc=0, @rd=1, @ra=1, @rcode=0, @question=[[#<Resolv::DNS::Name: github.com.>, Resolv::DNS::Resource::IN::A]], @answer=[[#<Resolv::DNS::Name: github.com.>, 177, #<Resolv::DNS::Resource::IN::A:0x007fd65d0818e0 @address=#<Resolv::IPv4 192.30.253.112>, @ttl=177>], [#<Resolv::DNS::Name: github.com.>, 177, #<Resolv::DNS::Resource::IN::A:0x007fd65d080d50 @address=#<Resolv::IPv4 192.30.253.113>, @ttl=177>]], @authority=[], @additional=[]>
 ```
 
 ## UDP Servers
