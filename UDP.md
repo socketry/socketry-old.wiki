@@ -73,5 +73,5 @@ datagram = udp_server.recvfrom(512)
 To send responses to clients, use the `Socketry::UDP::Datagram#addr` and `#port` methods to obtain the destination:
 
 ```ruby
-udp_server.send("Response!", host: datagram.addr, port: datagram.port)
+udp_server.send("Response!", host: datagram.remote_addr, port: datagram.remote_port)
 ```
