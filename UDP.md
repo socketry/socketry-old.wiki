@@ -15,8 +15,6 @@ To send a datagram to a remote server, call `#send` on the `Socketry::UDP::Socke
 ```ruby
 # Make a DNS query with the Ruby standard library's Resolve module
 query = Resolv::DNS::Message.new
-query.id = 1
-query.rd = 1
 query.add_question "github.com", Resolv::DNS::Resource::IN::A
 
 # Send the query to the server we connected to earlier
