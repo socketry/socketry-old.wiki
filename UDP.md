@@ -1,4 +1,4 @@
-## UDP Clients
+## Clients
 
 ### `connect`
 
@@ -50,7 +50,7 @@ The `#addrinfo` method returns the source of the received message:
  => #<Addrinfo: 8.8.8.8:53 UDP>
 ```
 
-## UDP Servers
+## Servers
 
 ### `bind`
 
